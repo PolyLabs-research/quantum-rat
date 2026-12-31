@@ -1,8 +1,20 @@
 # Critical Rat / Quantum Rat v2
 
-**A deterministic “simulation as instrument” research engine for agent behaviour, assays, tournaments, and analysis.**
+**How much does vision help an agent find food?** Run the same simulated world twice.
+Keep the five targets, starting position and random seed fixed. Change only how much
+the agent uses vision to steer.
 
-This repo is built around strict boundaries and reproducibility:
+![Two routes over the first 82 ticks. With visual steering the agent collects all five targets. With steering from vision switched off, it collects one and follows a broad arc near the arena boundary.](docs/figures/foraging.svg)
+
+These paths come from the [foraging test](tests/experiments/test_foraging.py) with seed
+`1337`. After 82 ticks, the agent using vision had collected all five targets.
+The other had collected one and found just one more over the remaining 518 ticks.
+The test sets `vision_gain` to 0.6 or 0 while keeping the same five visual rays.
+These counts describe a single repeatable trial.
+
+[Run the lab console](#run-the-lab-console-locally) · [Inspect the foraging rules](experiments/protocols/foraging.py) · [Install locally](#install)
+
+## How the experiment works
 
 * **World (ground truth)** steps deterministically.
 * **Brain** never reads world state directly — it receives an `Observation` and returns an `Action`.
